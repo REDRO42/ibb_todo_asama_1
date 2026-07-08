@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Public klasörüne doğrudan erişime izin ver (CSS, JS, img vb.)
+    RewriteRule ^public/ - [L]
+
+    # Dosya veya klasör gerçekten varsa yönlendirme yapma
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Tüm istekleri index.php'ye yönlendir
+    RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+</IfModule>
